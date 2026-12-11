@@ -20,7 +20,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>La Trastienda - Home</title>
 
-<!-- Tema 5: carga de fuentes con preconnect y display=swap (FOUT) -->
+<!-- Tema 5: carga de fuentes con preconnect y display=swap (FOUT)
+     [BANCO A11] preconnect anticipa DNS/TLS con servidores de fuentes;
+     display=swap muestra fuente del sistema mientras carga (FOUT, no FOIT) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
@@ -33,10 +35,13 @@
 <header>
 <a href="index.html">La Trastienda</a>
 <button type="button" aria-label="Buscar">
+<!-- [BANCO B10] SVG en línea con stroke="currentColor" y aria-hidden="true":
+     el icono hereda el color del botón vía currentColor; aria-hidden lo oculta a lectores -->
 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
 </button>
 <!-- Tema 8: popovertarget conecta con el menú lateral (menu-drawer) -->
 <button type="button" popovertarget="menu-drawer" aria-label="Abrir menú">
+<!-- [BANCO B10] SVG del menú con stroke="currentColor" y aria-hidden="true" -->
 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
 </button>
 </header>
@@ -49,11 +54,14 @@
 <section>
 <h2>Novedades</h2>
 <article class="card">
-<!-- Tema 7: portada con aspect-ratio, object-fit, object-position -->
+<!-- Tema 7: portada con aspect-ratio, object-fit, object-position
+     [BANCO B5] regla base img { max-width: 100%; height: auto; display: block; } evita desbordamiento
+     [BANCO B6] aspect-ratio: 2/3 + object-fit: cover = portadas sin CLS -->
 <img class="card-cover" src="img/LaPacienteSilenciosa.jpeg" alt="Portada La paciente silenciosa">
 <!-- Tema 1: <h3> sin salto de nivel, <a> lleva a detalle.html -->
 <h3><a href="detalle.html">La paciente silenciosa</a></h3>
-<p>Alex Michaelides</p>
+<!-- [BANCO A6/A9] .card-author: autor de la tarjeta, hereda font-family de body (Inter) sin regla propia -->
+<p class="card-author">Alex Michaelides</p>
 <p>19,90 €</p>
 <!-- Tema 2: badge con texto; Tema 7: badge--featured con ::before punto indicador -->
 <span class="badge badge--featured">Más vendido</span>
@@ -61,7 +69,8 @@
 <article class="card">
 <img class="card-cover" src="img/ElSilencioDeLaCiudadBlanca.jpg" alt="Portada El silencio de la ciudad blanca">
 <h3><a href="detalle.html">El silencio de la ciudad blanca</a></h3>
-<p>Eva García Sáenz de Urturi</p>
+<!-- [BANCO A6/A9] .card-author: autor de la tarjeta, hereda font-family de body (Inter) sin regla propia -->
+<p class="card-author">Eva García Sáenz de Urturi</p>
 <p>20,90 €</p>
 <!-- Tema 2: badge vacío (oculto por .badge:empty en CSS) -->
 <span class="badge"></span>
@@ -69,13 +78,15 @@
 <article class="card">
 <img class="card-cover" src="img/LaReinaRoja.jpeg" alt="Portada La Reina Roja">
 <h3><a href="detalle.html">La Reina Roja</a></h3>
-<p>Juan Gómez-Jurado</p>
+<!-- [BANCO A6/A9] .card-author: autor de la tarjeta, hereda font-family de body (Inter) sin regla propia -->
+<p class="card-author">Juan Gómez-Jurado</p>
 <p>18,50 €</p>
 </article>
 <article class="card">
 <img class="card-cover" src="img/ElJineteDeLaTormenta.jpg" alt="Portada El jinete de la tormenta">
 <h3><a href="detalle.html">El jinete de la tormenta</a></h3>
-<p>Arturo Pérez-Reverte</p>
+<!-- [BANCO A6/A9] .card-author: autor de la tarjeta, hereda font-family de body (Inter) sin regla propia -->
+<p class="card-author">Arturo Pérez-Reverte</p>
 <p>22,00 €</p>
 </article>
 </section>
@@ -86,29 +97,34 @@
 <article class="card">
 <img class="card-cover" src="img/LaPacienteSilenciosa.jpeg" alt="Portada La paciente silenciosa">
 <h3><a href="detalle.html">La paciente silenciosa</a></h3>
-<p>Alex Michaelides</p>
+<!-- [BANCO A6/A9] .card-author: autor de la tarjeta, hereda font-family de body (Inter) sin regla propia -->
+<p class="card-author">Alex Michaelides</p>
 <p>19,90 €</p>
-<!-- Tema 1: <button> para acción (añadir a cesta) con aria-label -->
-<button type="button" commandfor="modal-cesta" command="show-modal" aria-label="Añadir La paciente silenciosa a la cesta">+</button>
+<!-- Tema 1: <button> para acción (añadir a cesta) con aria-label
+     [BANCO B4] btn-primary + button[type="button"] garantizan min-height 44px (área táctil) -->
+<button type="button" class="btn-primary" commandfor="modal-cesta" command="show-modal" aria-label="Añadir La paciente silenciosa a la cesta">+</button>
 </article>
 <article class="card">
 <img class="card-cover" src="img/ElSilencioDeLaCiudadBlanca.jpg" alt="Portada El silencio de la ciudad blanca">
 <h3><a href="detalle.html">El silencio de la ciudad blanca</a></h3>
-<p>Eva García Sáenz de Urturi</p>
+<!-- [BANCO A6/A9] .card-author: autor de la tarjeta, hereda font-family de body (Inter) sin regla propia -->
+<p class="card-author">Eva García Sáenz de Urturi</p>
 <p>20,90 €</p>
-<button type="button" commandfor="modal-cesta" command="show-modal" aria-label="Añadir El silencio de la ciudad blanca a la cesta">+</button>
+<button type="button" class="btn-primary" commandfor="modal-cesta" command="show-modal" aria-label="Añadir El silencio de la ciudad blanca a la cesta">+</button>
 </article>
 <article class="card">
 <img class="card-cover" src="img/LaReinaRoja.jpeg" alt="Portada La Reina Roja">
 <h3><a href="detalle.html">La Reina Roja</a></h3>
-<p>Juan Gómez-Jurado</p>
+<!-- [BANCO A6/A9] .card-author: autor de la tarjeta, hereda font-family de body (Inter) sin regla propia -->
+<p class="card-author">Juan Gómez-Jurado</p>
 <p>18,50 €</p>
-<button type="button" commandfor="modal-cesta" command="show-modal" aria-label="Añadir La Reina Roja a la cesta">+</button>
+<button type="button" class="btn-primary" commandfor="modal-cesta" command="show-modal" aria-label="Añadir La Reina Roja a la cesta">+</button>
 </article>
 </section>
 </main>
 
-<!-- Tema 1: <nav aria-label="Secciones de la app"> con 4 enlaces, Inicio con aria-current="page" -->
+<!-- Tema 1: <nav aria-label="Secciones de la app"> con 4 enlaces, Inicio con aria-current="page"
+     [BANCO A1] nav a[aria-current="page"] pinta Inicio en index.html y Cesta en carrito.html (misma regla CSS) -->
 <nav aria-label="Secciones de la app">
 <ul>
 <li><a href="index.html" aria-current="page">Inicio</a></li>

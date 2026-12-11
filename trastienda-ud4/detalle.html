@@ -33,26 +33,33 @@
 </header>
 
 <main>
-<!-- Tema 8: contenedor de portada position: relative + isolation: isolate -->
+<!-- Tema 8: contenedor de portada position: relative + isolation: isolate
+     [BANCO C12] .book-cover-wrap contenedor reutilizable de portada
+     [BANCO C1] position: relative en .card/.book-cover-wrap = marco de referencia para el badge -->
 <div class="book-cover-wrap">
 <img class="card-cover" src="img/LaPacienteSilenciosa.jpeg" alt="Portada La paciente silenciosa">
-<!-- Tema 8: badge posicionado encima (position: absolute en CSS) -->
+<!-- [BANCO C12] .card-cover reutilizable en detalle.html (sacado de .card en CSS)
+     [BANCO C1] badge posicionado con position: absolute sobre la portada -->
 <span class="badge badge--featured">Más vendido</span>
 </div>
 
 <h1>La paciente silenciosa</h1>
 <p class="book-author">Alex Michaelides</p>
 <p class="book-price">19,90 €</p>
-<!-- Tema 1: botón de acción con área táctil mínima 44px -->
+<!-- Tema 1: botón de acción con área táctil mínima 44px
+     [BANCO B4] btn-primary min-height 44px área táctil
+     [BANCO C7] commandfor="modal-cesta" command="show-modal" abre el modal sin JS -->
 <button type="button" class="btn-primary" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
 
-<!-- Tema 5/9: sinopsis con max-width: 65ch y ::first-letter capitular -->
+<!-- Tema 5/9: sinopsis con max-width: 65ch y ::first-letter capitular
+     [BANCO C10] ::first-letter capitular en .book-synopsis p:first-of-type (en CSS) -->
 <section class="book-synopsis">
 <h2>Sinopsis</h2>
 <p>Alicia Berenson parece tenerlo todo: es una pintora famosa, vive en un hermoso loft en una zona exclusiva de Londres y está casada con un fotógrafo de moda. Una noche, su marido vuelve a casa y ella le dispara cinco veces en la cara. Desde entonces, Alicia nunca ha vuelto a pronunciar una palabra.</p>
 </section>
 
-<!-- Tema 9: lista de ficha técnica con ::marker personalizado -->
+<!-- Tema 9: lista de ficha técnica con ::marker personalizado
+     [BANCO C11] .book-specs li::marker viñetas personalizadas (en CSS) -->
 <ul class="book-specs">
 <li>ISBN: 978-84-08-24834-2</li>
 <li>Páginas: 352</li>
@@ -61,7 +68,9 @@
 </ul>
 </main>
 
-<!-- Tema 8/9: <dialog> modal nativo (mismo que index.html) -->
+<!-- Tema 8/9: <dialog> modal nativo (mismo que index.html)
+     [BANCO C7] <dialog id="modal-cesta"> copiado de index.html: un <button> solo abre un <dialog> presente en su propia página,
+     por eso detalle.html necesita su propia copia. Se cierra con Esc o con <form method="dialog">. -->
 <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
 <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
 <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>

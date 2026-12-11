@@ -33,9 +33,8 @@
 
 /* ------------------------------------------------------------
    1. RESET: todas las cajas usan border-box
-   Así el ancho que pongas incluye el relleno y el borde,
-   evitando desbordamientos inesperados.
    ------------------------------------------------------------ */
+ /* [BANCO B1] box-sizing: border-box — reset universal en la primera línea */
 *,
 *::before,
 *::after {
@@ -87,9 +86,11 @@ svg {
   --brand-hover: var(--color-primary-600);
 
   /* --- Color moderno OKLCH (práctica) --- */
+  /* [BANCO A7] --color-accent-oklch es un token semántico de color moderno */
   --color-accent-oklch: oklch(0.65 0.20 260);
 
   /* --- Tipografía --- */
+  /* [BANCO A9] Variables tipográficas en rem: --font-body, --font-display, --text-xs a --text-3xl */
   --font-body: "Inter", system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
 
@@ -122,6 +123,8 @@ svg {
 /* ------------------------------------------------------------
    3. ESTILO BASE DEL CUERPO
    ------------------------------------------------------------ */
+ /* [BANCO A6] Herencia: font-family y color se heredan en párrafos sin regla propia
+    [BANCO A10] line-height: 1.5 sin unidad; min-height: 100dvh */
 body {
   font-family: var(--font-body);
   font-size: var(--text-base);
@@ -140,6 +143,7 @@ body {
 /* ------------------------------------------------------------
    4. TIPÓGRAFÍA (escala completa, todo en rem, cero px)
    ------------------------------------------------------------ */
+/* [BANCO A10] h1/h2/h3: font-family var(--font-display), line-height 1.2, letter-spacing -0.02em, tamaños en rem */
 h1,
 h2,
 h3 {
@@ -169,6 +173,7 @@ h3 {
 
 p {
   font-size: var(--text-base);
+/* [BANCO A10] max-width: 65ch para longitud de lectura ergonómica */
   max-width: 65ch; /* longitud de lectura cómoda */
   margin: 0.25rem 0;
 }
@@ -206,6 +211,10 @@ header a {
 /* ------------------------------------------------------------
    6. BARRA INFERIOR FIJA (fixed: siempre visible abajo)
    ------------------------------------------------------------ */
+/* [BANCO A8] Anidamiento nativo con &: la barra inferior se refactoriza con &.
+   Selector equivalente sin anidar: nav[aria-label="Secciones de la app"] a { ... }
+   Si se borra el & y se deja solo a { ... }, el selector ya no es hijo del nav y
+   afectaría a TODOS los enlaces de la página, no solo los de la barra. */
 nav[aria-label="Secciones de la app"] {
   position: fixed;
   inset-block-end: 0;
@@ -216,50 +225,48 @@ nav[aria-label="Secciones de la app"] {
   background-color: var(--bg-surface);
   border-block-start: 1px solid var(--border-subtle);
   padding: 0.5rem 0;
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: space-around;
+    gap: 1rem;
+  }
+
+  a {
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 0.5rem;
+
+    /* [BANCO A1] Pestaña activa: color primario y negrita via aria-current="page" */
+    &[aria-current="page"] {
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    &:not([aria-current="page"]) {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.5rem;
+
+      &:hover {
+        color: var(--text-main);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+      }
+    }
+  }
 }
 
-nav[aria-label="Secciones de la app"] ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  justify-content: space-around;
-  gap: 1rem;
-}
-
-/* ============================================================
-   APUNTES Tema 2 · Selectores — Pestaña activa
-   nav a[aria-current="page"]: color primario y negrita.
-   Ilumina Inicio en index.html y Cesta en carrito.html.
-   ============================================================ */
-nav[aria-label="Secciones de la app"] a[aria-current="page"] {
-  color: var(--brand);
-  font-weight: 700;
-}
-
-/* ============================================================
-   APUNTES Tema 2 · Selectores — Resto de enlaces de la barra
-   nav a:not([aria-current="page"]) en gris, con :hover y
-   :focus-visible (anillo visible para teclado).
-   ============================================================ */
-nav[aria-label="Secciones de la app"] a:not([aria-current="page"]) {
-  color: var(--text-muted);
-  text-decoration: none;
-  padding: 0.5rem;
-}
-
-nav[aria-label="Secciones de la app"] a:not([aria-current="page"]):hover {
-  color: var(--text-main);
-}
-
-nav[aria-label="Secciones de la app"] a:not([aria-current="page"]):focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
-}
-
-/* ------------------------------------------------------------
-   7. CONTENIDO PRINCIPAL
-   ------------------------------------------------------------ */
+ /* ------------------------------------------------------------
+    7. CONTENIDO PRINCIPAL
+    ------------------------------------------------------------ */
+/* [BANCO C4] padding-block-end: 5rem reserva espacio para la barra inferior fixed */
 main {
   padding: 1rem;
   /* Espacio para que la barra inferior no tape el último ítem */
@@ -278,6 +285,10 @@ section {
    .card: overflow: hidden para que la portada respete los
    bordes redondeados (border-radius) de la tarjeta.
    ============================================================ */
+/* [BANCO B3] padding, border y margin definidos en .card — leer en diagrama de caja DevTools
+   [BANCO B7] border-radius en .card y overflow: hidden para que la portada respete las esquinas
+   [BANCO C1] position: relative en .card = marco de referencia para el badge absolute
+   [BANCO C5] isolation: isolate en .card crea contexto de apilamiento encapsulado */
 article.card {
   position: relative;
   isolation: isolate;
@@ -306,6 +317,8 @@ section > h2::after {
 }
 
 /* Primera tarjeta después de cada h2 */
+/* [BANCO A4] h2 + .card combinador hermano adyacente — solo la primera tarjeta tras cada <h2>
+   [BANCO C9] section > h2::after línea decorativa bajo títulos de sección */
 h2 + .card {
   border-top: 2px solid var(--brand);
 }
@@ -313,6 +326,9 @@ h2 + .card {
 /* ------------------------------------------------------------
    9. PORTADAS DE LIBRO (.card-cover)
    ------------------------------------------------------------ */
+/* [BANCO B5] img, picture, svg regla base está arriba (max-width 100%, height auto, display block)
+   [BANCO B6] aspect-ratio: 2/3 y object-fit: cover en .card-cover — evita CLS (siglas)
+   [BANCO C12] .card-cover reutilizable en detalle.html y carrito.html */
 .card-cover {
   width: 100%;
   aspect-ratio: 2 / 3; /* proporción estándar de portada */
@@ -326,6 +342,11 @@ h2 + .card {
 /* ------------------------------------------------------------
    10. BADGES
    ------------------------------------------------------------ */
+/* [BANCO A2] .badge:empty oculta badges sin texto (si hay un espacio, deja de ser :empty y se ve)
+   [BANCO A3] article:has(.badge:not(:empty)) resalta tarjetas con badge visible
+   [BANCO B7] border-radius: 9999px forma píldora (no 50% porque no es cuadrado)
+   [BANCO B9] background-image: linear-gradient(...) degradado del badge
+   [BANCO C1] .badge position: absolute sobre la portada (position: relative del padre .card) */
 .badge {
   position: absolute;
   inset-block-start: 0.75rem;
@@ -366,6 +387,7 @@ article:has(.badge:not(:empty)) {
    ------------------------------------------------------------ */
 
 /* Botón de compra principal (área táctil mínima 44 px) */
+/* [BANCO B4] min-height: 44px y display: inline-block garantizan área táctil mínima */
 .btn-primary,
 button[type="button"] {
   display: inline-block;
@@ -386,6 +408,8 @@ button[type="button"]:hover {
 }
 
 /* Botones de solo icono (lupa, menú, +, −) */
+/* [BANCO A12] button[aria-label] da nombre accesible a botones de solo icono
+   [BANCO B10] iconos SVG con stroke="currentColor" heredan el color del botón */
 button[aria-label] {
   background: transparent;
   border: none;
@@ -533,6 +557,8 @@ button[aria-label]:focus-visible {
 }
 
 /* Menú lateral desplegable */
+/* [BANCO C6] .drawer con popover — se conecta al botón hamburguesa vía popovertarget
+   [BANCO C8] .drawer::backdrop oscurece el fondo con var(--bg-backdrop) */
 .drawer {
   position: fixed;
   inset-block: 0;
@@ -569,6 +595,8 @@ button[aria-label]:focus-visible {
 }
 
 /* Ventana modal */
+/* [BANCO C7] .modal con <dialog> — se abre con commandfor/command="show-modal", se cierra con Esc o form method="dialog"
+   [BANCO C8] .modal::backdrop oscurece el fondo */
 .modal {
   max-width: min(90vw, 350px);
   padding: 1.5rem;
