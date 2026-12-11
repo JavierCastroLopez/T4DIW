@@ -1,106 +1,614 @@
-/* Estilos base compartidos por todas las pantallas */
+/* ============================================================
+   ESTILOS DE "LA TRASTIENDA" - Todo en un solo archivo
+   Bloques 4.1 y 4.2 (semántica, selectores, variables,
+   tipografía, modelo de caja, posicionamiento, pseudoelementos)
 
+   ÍNDICE DE TRAZABILIDAD (apuntes → sección del CSS):
+   - Tema 1 Entorno/semántica   → body (línea ~98), header (~159)
+   - Tema 2 Selectores          → nav a[aria-current="page"] (~218),
+                                  nav a:not([aria-current]) (:hover/:focus-visible) (~218),
+                                  h2 + .card (~278), .badge / .badge:empty (~296),
+                                  article:has(.badge:not(:empty)) (~317),
+                                  button[aria-label] (~358)
+   - Tema 3 Cascada/especificidad → sin cambios nuevos (revisión en DevTools)
+   - Tema 4 Variables/color     → :root tokens (~31), oklch() (~63),
+                                  anidamiento nav y article.card
+   - Tema 5 Tipografía          → :root --font/--text (~65), body (~98),
+                                  h1/h2/h3 (~116), p (~143), max-width 65ch
+   - Tema 6 Modelo de caja      → reset border-box (~12), .card padding/margin,
+                                  overflow: hidden en .card (~234)
+   - Tema 7 Fondos/bordes/sombras → :root --radius/--shadow (~78), .card border-radius,
+                                  .card-cover aspect-ratio/object-fit (~265),
+                                  .badge gradiente + border-radius 9999px (~287),
+                                  .icon currentColor (~471)
+   - Tema 8 Posicionamiento/capas → :root --z-sticky/--bg-backdrop (~89),
+                                  header sticky (~159), nav fixed (~182),
+                                  main padding-block-end (~213), .badge absolute (~310),
+                                  .drawer popover (~479), .modal dialog (~515)
+   - Tema 9 Pseudoelementos     → section > h2::after (~241),
+                                  .badge--featured::before (~310),
+                                  ::first-letter capitular (~439),
+                                  ::marker (~456), ::selection (~554)
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. RESET: todas las cajas usan border-box
+   Así el ancho que pongas incluye el relleno y el borde,
+   evitando desbordamientos inesperados.
+   ------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+picture,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ------------------------------------------------------------
+   2. VARIABLES (tokens de diseño)
+   Aquí están los colores, fuentes, radios, sombras y capas.
+   Cambiar un valor aquí se refleja en toda la app.
+   ------------------------------------------------------------ */
+:root {
+  /* --- Colores primarios (escala 50 a 900) --- */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #2563eb;
+  --color-primary-600: #1d4ed8;
+  --color-primary-700: #1d40af;
+  --color-primary-800: #1e3a8a;
+  --color-primary-900: #172554;
+
+  /* --- Colores neutros --- */
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-500: #64748b;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0f172a;
+
+  /* --- Variables semánticas (se usan en el resto del CSS) --- */
+  --bg-page: var(--color-neutral-50);
+  --bg-card: #ffffff;
+  --bg-surface: #ffffff;
+  --text-main: var(--color-neutral-900);
+  --text-muted: var(--color-neutral-500);
+  --border-subtle: var(--color-neutral-200);
+  --brand: var(--color-primary-500);
+  --brand-hover: var(--color-primary-600);
+
+  /* --- Color moderno OKLCH (práctica) --- */
+  --color-accent-oklch: oklch(0.65 0.20 260);
+
+  /* --- Tipografía --- */
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --text-xs: 0.75rem;   /* Caption (12 px) */
+  --text-sm: 0.875rem;  /* Body Small (14 px) */
+  --text-base: 1rem;    /* Body (16 px) */
+  --text-lg: 1.125rem;  /* H3 (18 px) */
+  --text-xl: 1.25rem;   /* H2 (20 px) */
+  --text-2xl: 1.5rem;   /* H1 (24 px) */
+  --text-3xl: 1.875rem; /* Display (30 px) */
+
+  /* --- Radios de esquina --- */
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* --- Sombras de elevación --- */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1),
+    0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* --- Capas (z-index) y fondo de overlays --- */
+  --z-sticky: 20;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --bg-backdrop: rgb(15 23 42 / 0.55);
+}
+
+/* ------------------------------------------------------------
+   3. ESTILO BASE DEL CUERPO
+   ------------------------------------------------------------ */
 body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.5; /* sin unidad: se adapta a cada tamaño */
+  color: var(--text-main);
   background-color: var(--bg-page);
   margin: 0;
   padding: 0;
+  min-height: 100dvh;
+  max-width: 393px;
+  margin-inline: auto;
+  padding-inline: 1rem;
 }
 
-header {
-  background-color: var(--bg-header);
-  padding: 1rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  a {
-    color: inherit;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: var(--text-xl);
-  }
-}
-
-main {
-  padding: 1rem;
+/* ------------------------------------------------------------
+   4. TIPÓGRAFÍA (escala completa, todo en rem, cero px)
+   ------------------------------------------------------------ */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
 h1 {
+  font-size: var(--text-2xl);
+  font-weight: 700;
   margin: 0 0 1rem;
 }
 
 h2 {
+  font-size: var(--text-xl);
+  font-weight: 600;
   margin: 1.5rem 0 0.75rem;
+}
+
+h3 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+p {
+  font-size: var(--text-base);
+  max-width: 65ch; /* longitud de lectura cómoda */
+  margin: 0.25rem 0;
+}
+
+small,
+.caption {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* ------------------------------------------------------------
+   5. CABECERA (sticky: se queda arriba al hacer scroll)
+   ------------------------------------------------------------ */
+header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-sticky);
+  background-color: var(--bg-surface);
+  border-block-end: 1px solid var(--border-subtle);
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+header a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: var(--text-xl);
+}
+
+/* ------------------------------------------------------------
+   6. BARRA INFERIOR FIJA (fixed: siempre visible abajo)
+   ------------------------------------------------------------ */
+nav[aria-label="Secciones de la app"] {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  max-width: 393px;
+  margin-inline: auto;
+  z-index: var(--z-sticky);
+  background-color: var(--bg-surface);
+  border-block-start: 1px solid var(--border-subtle);
+  padding: 0.5rem 0;
+}
+
+nav[aria-label="Secciones de la app"] ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: space-around;
+  gap: 1rem;
+}
+
+/* ============================================================
+   APUNTES Tema 2 · Selectores — Pestaña activa
+   nav a[aria-current="page"]: color primario y negrita.
+   Ilumina Inicio en index.html y Cesta en carrito.html.
+   ============================================================ */
+nav[aria-label="Secciones de la app"] a[aria-current="page"] {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* ============================================================
+   APUNTES Tema 2 · Selectores — Resto de enlaces de la barra
+   nav a:not([aria-current="page"]) en gris, con :hover y
+   :focus-visible (anillo visible para teclado).
+   ============================================================ */
+nav[aria-label="Secciones de la app"] a:not([aria-current="page"]) {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.5rem;
+}
+
+nav[aria-label="Secciones de la app"] a:not([aria-current="page"]):hover {
+  color: var(--text-main);
+}
+
+nav[aria-label="Secciones de la app"] a:not([aria-current="page"]):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------
+   7. CONTENIDO PRINCIPAL
+   ------------------------------------------------------------ */
+main {
+  padding: 1rem;
+  /* Espacio para que la barra inferior no tape el último ítem */
+  padding-block-end: 5rem;
 }
 
 section {
   margin-bottom: 2rem;
 }
 
-/* Botones de texto (los de solo icono se estilan en selectores.css) */
+/* ------------------------------------------------------------
+   8. TARJETAS DE LIBRO (.card)
+   ------------------------------------------------------------ */
+/* ============================================================
+   APUNTES Tema 7 · Fondos, bordes, sombras e imágenes
+   .card: overflow: hidden para que la portada respete los
+   bordes redondeados (border-radius) de la tarjeta.
+   ============================================================ */
+article.card {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  margin-block-end: 1rem;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+article.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Línea decorativa bajo los títulos de sección (::after) */
+section > h2::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-block-start: 0.35rem;
+  background-color: var(--brand);
+  border-radius: 9999px;
+}
+
+/* Primera tarjeta después de cada h2 */
+h2 + .card {
+  border-top: 2px solid var(--brand);
+}
+
+/* ------------------------------------------------------------
+   9. PORTADAS DE LIBRO (.card-cover)
+   ------------------------------------------------------------ */
+.card-cover {
+  width: 100%;
+  aspect-ratio: 2 / 3; /* proporción estándar de portada */
+  object-fit: cover;
+  object-position: center top;
+  background-color: var(--color-neutral-100);
+  border-radius: var(--radius-md);
+  margin-bottom: 0.75rem;
+}
+
+/* ------------------------------------------------------------
+   10. BADGES
+   ------------------------------------------------------------ */
+.badge {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 1;
+  background-image: linear-gradient(135deg, var(--color-primary-400), var(--color-primary-600));
+  color: #ffffff;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px; /* forma de píldora */
+}
+
+/* Oculta badges vacíos automáticamente */
+.badge:empty {
+  display: none;
+}
+
+/* Tarjetas que tienen badge visible: resalta el borde */
+article:has(.badge:not(:empty)) {
+  border-color: var(--brand);
+  border-width: 2px;
+}
+
+/* Punto indicador junto al badge destacado (::before) */
+.badge--featured::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-inline-end: 0.4rem;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* ------------------------------------------------------------
+   11. BOTONES
+   ------------------------------------------------------------ */
+
+/* Botón de compra principal (área táctil mínima 44 px) */
+.btn-primary,
 button[type="button"] {
+  display: inline-block;
   background-color: var(--brand);
   color: #ffffff;
   border: none;
-  border-radius: 4px;
-  padding: 0.5em 1em;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.25rem;
   font-size: var(--text-base);
+  font-weight: 500;
   cursor: pointer;
+  min-height: 44px;
 }
 
-button[type="button"]:not([aria-label]):hover {
+.btn-primary:hover,
+button[type="button"]:hover {
   background-color: var(--brand-hover);
 }
 
-/* Pantalla Carrito */
+/* Botones de solo icono (lupa, menú, +, −) */
+button[aria-label] {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: var(--text-xl);
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+}
+
+button[aria-label]:hover {
+  background-color: var(--color-neutral-100);
+}
+
+button[aria-label]:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------
+   12. PANTALLA CARRITO
+   ------------------------------------------------------------ */
 .lista-carrito {
   list-style: none;
   padding: 0;
   margin: 0 0 1.5rem;
+}
 
-  li {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    padding: 1rem;
-    margin-bottom: 1rem;
-  }
+.lista-carrito li {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
 
-  .item-titulo {
-    display: block;
-    font-weight: 600;
-  }
+.item-titulo {
+  font-weight: 600;
+}
 
-  .item-autor {
-    display: block;
-    color: var(--text-muted);
-    font-size: var(--text-sm);
-    margin-bottom: 0.5rem;
-  }
+.item-autor {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
 
-  .item-precio {
-    font-weight: 700;
-    margin-left: 0.5rem;
-  }
+.item-precio {
+  font-weight: 700;
+  margin-left: auto;
 }
 
 .resumen {
   margin: 0 0 1rem;
+}
 
-  div {
-    display: flex;
-    justify-content: space-between;
-    padding: 0.25rem 0;
+.resumen div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+}
+
+.resumen dd {
+  margin: 0;
+}
+
+.resumen .total {
+  font-weight: 700;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+/* ------------------------------------------------------------
+   13. PÁGINA DETALLE (detalle.html)
+   ------------------------------------------------------------ */
+.book-cover-wrap {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+}
+
+.book-cover-wrap .card-cover {
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 2 / 3;
+}
+
+.book-author {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.book-price {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text-main);
+  display: block;
+  margin-bottom: 1rem;
+}
+
+/* Sinopsis con capitular (::first-letter) */
+.book-synopsis p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 0.9;
+  float: left;
+  margin-inline-end: 0.5rem;
+  color: var(--brand);
+}
+
+/* Ficha técnica con viñetas personalizadas (::marker) */
+.book-specs {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+}
+
+.book-specs li::marker {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.book-specs li {
+  margin-bottom: 0.5rem;
+  font-size: var(--text-sm);
+}
+
+/* ------------------------------------------------------------
+   14. MENÚ LATERAL (popover) y MODAL (dialog)
+   ------------------------------------------------------------ */
+
+/* Iconos SVG (currentColor: heredan el color del texto) */
+.icon {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  vertical-align: middle;
+}
+
+/* Menú lateral desplegable */
+.drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  margin: 0;
+  width: min(75vw, 295px);
+  height: 100dvh;
+  padding: 1.5rem;
+  border: 0;
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: var(--shadow-lg);
+}
+
+.drawer::backdrop {
+  background-color: var(--bg-backdrop);
+}
+
+.drawer ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.drawer li {
+  margin-bottom: 0.75rem;
+}
+
+.drawer a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: var(--text-base);
+}
+
+/* Ventana modal */
+.modal {
+  max-width: min(90vw, 350px);
+  padding: 1.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal::backdrop {
+  background-color: var(--bg-backdrop);
+}
+
+.modal h2 {
+  margin-top: 0;
+}
+
+/* ------------------------------------------------------------
+   16. PANTALLAS GRANDES (ordenador): tarjetas en fila de 3
+   Cada tarjeta ocupa un tercio del ancho (mobile-first:
+   primero ocupan el 100% en móvil, aquí se limitan a 33%).
+   ------------------------------------------------------------ */
+@media (min-width: 768px) {
+  section {
+    text-align: center;
   }
 
-  dd {
-    margin: 0;
+  article.card {
+    display: inline-block;
+    width: 33%;
+    vertical-align: top;
+    text-align: left;
   }
+}
 
-  .total {
-    font-weight: 700;
-    border-top: 1px solid var(--border-subtle);
-    margin-top: 0.5rem;
-    padding-top: 0.5rem;
-  }
+/* ------------------------------------------------------------
+   15. SELECCIÓN DE TEXTO (::selection)
+   ------------------------------------------------------------ */
+::selection {
+  background-color: var(--color-primary-100);
+  color: var(--text-main);
 }

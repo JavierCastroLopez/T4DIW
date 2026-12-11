@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     APUNTES Bloque 4.2 · Tema 9 — detalle.html (04_Detalle_Libro)
+     Requisitos mapeados:
+     - Tema 1: lang="es", meta viewport, <header> con enlace de retorno ←
+     - Tema 1: <h1> titular del libro, sin barra inferior fija (solo Home/Carrito la tienen)
+     - Tema 8: portada en <div class="book-cover-wrap"> position: relative + isolation: isolate
+     - Tema 8: badge posicionado con position: absolute sobre la portada
+     - Tema 9: <a href="detalle.html"> desde las tarjetas de index.html
+     - Tema 9: ::first-letter capitular en .book-synopsis p:first-of-type
+     - Tema 9: ::marker en .book-specs li
+     - Tema 9: <dialog> modal copiado de index.html, commandfor/show-modal
+     ============================================================ -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Trastienda - Detalle del libro</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header>
+<!-- Tema 1: enlace de retorno hacia index.html con aria-label -->
+<a href="index.html" aria-label="Volver al inicio">←</a>
+<a href="index.html">La Trastienda</a>
+<button type="button" aria-label="Buscar">🔍</button>
+</header>
+
+<main>
+<!-- Tema 8: contenedor de portada position: relative + isolation: isolate -->
+<div class="book-cover-wrap">
+<img class="card-cover" src="img/LaPacienteSilenciosa.jpeg" alt="Portada La paciente silenciosa">
+<!-- Tema 8: badge posicionado encima (position: absolute en CSS) -->
+<span class="badge badge--featured">Más vendido</span>
+</div>
+
+<h1>La paciente silenciosa</h1>
+<p class="book-author">Alex Michaelides</p>
+<p class="book-price">19,90 €</p>
+<!-- Tema 1: botón de acción con área táctil mínima 44px -->
+<button type="button" class="btn-primary" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
+
+<!-- Tema 5/9: sinopsis con max-width: 65ch y ::first-letter capitular -->
+<section class="book-synopsis">
+<h2>Sinopsis</h2>
+<p>Alicia Berenson parece tenerlo todo: es una pintora famosa, vive en un hermoso loft en una zona exclusiva de Londres y está casada con un fotógrafo de moda. Una noche, su marido vuelve a casa y ella le dispara cinco veces en la cara. Desde entonces, Alicia nunca ha vuelto a pronunciar una palabra.</p>
+</section>
+
+<!-- Tema 9: lista de ficha técnica con ::marker personalizado -->
+<ul class="book-specs">
+<li>ISBN: 978-84-08-24834-2</li>
+<li>Páginas: 352</li>
+<li>Editorial: Destino</li>
+<li>Encuadernación: Tapa dura</li>
+</ul>
+</main>
+
+<!-- Tema 8/9: <dialog> modal nativo (mismo que index.html) -->
+<dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+<h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+<p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+<a href="carrito.html">Ir a la cesta</a>
+<form method="dialog">
+<button type="submit">Seguir comprando</button>
+</form>
+</dialog>
+
+</body>
+</html>

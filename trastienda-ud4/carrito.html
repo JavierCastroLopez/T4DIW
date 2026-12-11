@@ -1,4 +1,15 @@
 <!DOCTYPE html>
+<!-- ============================================================
+     APUNTES Bloque 4.1 · Recopilatorio "La Trastienda" — carrito.html (03_Carrito)
+     Requisitos mapeados:
+     - Tema 1: lang="es", meta viewport, <header>, <main>, <ul class="lista-carrito">
+     - Tema 1: cabecera "Mi cesta · 2 artículos", 2 libros con botones [−] y [+] con aria-label
+     - Tema 1: bloque de resumen con <dl>, botón "Tramitar pedido"
+     - Tema 1: barra inferior con aria-current="page" en Cesta
+     - Tema 2: nav a[aria-current="page"] ilumina Cesta (misma regla CSS que index.html)
+     - Tema 4/5: fuentes con preconnect y display=swap
+     - Tema 8: header sticky, nav fixed inferior, popover menú lateral, <dialog> modal
+     ============================================================ -->
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -9,25 +20,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/variables.css">
-<link rel="stylesheet" href="css/tipografia.css">
 <link rel="stylesheet" href="css/estilos.css">
-<link rel="stylesheet" href="css/selectores.css">
 </head>
 <body>
+
 <header>
 <a href="index.html">La Trastienda</a>
-<button type="button" aria-label="Buscar">🔍</button>
-<button type="button" aria-label="Abrir menú">☰</button>
+<button type="button" aria-label="Buscar">
+<svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+<button type="button" popovertarget="menu-drawer" aria-label="Abrir menú">
+<svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+</button>
 </header>
 
 <main>
+<!-- Tema 1: cabecera del carrito -->
 <h1>Mi cesta</h1>
-
 <p>2 artículos</p>
 
+<!-- Tema 1: lista de 2 libros con botones de cantidad [−] y [+] y aria-label -->
 <ul class="lista-carrito">
 <li>
+<img class="card-cover" src="img/LaPacienteSilenciosa.jpeg" alt="Portada La paciente silenciosa">
 <span class="item-titulo">La paciente silenciosa</span>
 <span class="item-autor">Alex Michaelides · Tapa dura</span>
 <button type="button" aria-label="Quitar un ejemplar de La paciente silenciosa">−</button>
@@ -36,6 +51,7 @@
 <span class="item-precio">19,90 €</span>
 </li>
 <li>
+<img class="card-cover" src="img/ElSilencioDeLaCiudadBlanca.jpg" alt="Portada El silencio de la ciudad blanca">
 <span class="item-titulo">El silencio de la ciudad blanca</span>
 <span class="item-autor">Eva García Sáenz de Urturi · Ebook</span>
 <button type="button" aria-label="Quitar un ejemplar de El silencio de la ciudad blanca">−</button>
@@ -45,6 +61,7 @@
 </li>
 </ul>
 
+<!-- Tema 1: bloque de resumen con <dl> y botón "Tramitar pedido" -->
 <dl class="resumen">
 <div>
 <dt>Subtotal</dt>
@@ -62,13 +79,35 @@
 <button type="button">Tramitar pedido</button>
 </main>
 
+<!-- Tema 1/2: barra inferior, Cesta activa con aria-current="page" -->
 <nav aria-label="Secciones de la app">
 <ul>
 <li><a href="index.html">Inicio</a></li>
-<li><a href="explorar.html">Explorar</a></li>
+<li><a>Explorar</a></li>
 <li><a href="carrito.html" aria-current="page">Cesta</a></li>
-<li><a href="perfil.html">Perfil</a></li>
+<li><a>Perfil</a></li>
 </ul>
 </nav>
+
+<aside id="menu-drawer" popover class="drawer" aria-label="Menú lateral">
+<button type="button" popovertarget="menu-drawer" popovertargetaction="hide" aria-label="Cerrar menú">✕</button>
+<p>La Trastienda</p>
+<ul>
+<li><a href="index.html">Inicio</a></li>
+<li><a href="explorar.html">Explorar</a></li>
+<li><a href="carrito.html">Cesta</a></li>
+<li><a href="perfil.html">Perfil</a></li>
+</ul>
+</aside>
+
+<dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+<h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+<p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+<a href="carrito.html">Ir a la cesta</a>
+<form method="dialog">
+<button type="submit">Seguir comprando</button>
+</form>
+</dialog>
+
 </body>
 </html>
